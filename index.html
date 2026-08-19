@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фудкорт — вкусно и быстро</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#top" class="logo">🍔 <span>Фудкорт</span></a>
+            <nav class="nav">
+                <a href="#menu">Меню</a>
+                <a href="#about">О нас</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-admin" id="adminToggle" title="Включить режим администратора">🛠 Админ</button>
+                <button class="cart-btn" id="cartBtn">
+                    🛒 Корзина
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero" id="top">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <p class="hero-tag">🔥 Горячие предложения каждый день</p>
+                <h1>Еда, которая <span class="grad">объединяет</span> всех</h1>
+                <p class="hero-sub">
+                    Кофе и чай, современные блюда и традиционная кухня — 40+ позиций на любой вкус.
+                    Готовим с любовью, подаём быстро!
+                </p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-primary">🍽 Смотреть меню</a>
+                    <button class="btn btn-ghost" id="heroOrderBtn">🛒 Сделать заказ</button>
+                    <button class="btn btn-lucky" id="luckyBtn" title="Случайное блюдо">🍀 Мне повезёт</button>
+                </div>
+                <div class="hero-stats">
+                    <div><b id="dishCount">40+</b><span>блюд в меню</span></div>
+                    <div><b>4</b><span>категории</span></div>
+                    <div><b id="ordersCount">0</b><span>заказов оформлено</span></div>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="plate"><span class="plate-emoji">🍔</span></div>
+                <span class="float-e" style="--d:0s">☕</span>
+                <span class="float-e" style="--d:.8s">🍕</span>
+                <span class="float-e" style="--d:1.6s">🥟</span>
+                <span class="float-e" style="--d:2.4s">🍰</span>
+                <span class="float-e" style="--d:3.2s">🥤</span>
+                <span class="float-e" style="--d:4s">🍜</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-chip">🍽️ Наше меню</span>
+                <h2>Что у нас можно заказать</h2>
+                <p>Напитки, современные и традиционные блюда, десерты — выбирайте, что по душе!</p>
+            </div>
+
+            <!-- Хиты недели -->
+            <div class="hits" id="hitsStrip">
+                <h3 class="hits-title">🔥 Хиты недели — выбирают чаще всего</h3>
+                <div class="hits-row"></div>
+            </div>
+
+            <div class="menu-toolbar">
+                <div class="tabs" id="tabs"></div>
+                <div class="toolbar-right">
+                    <div class="search">
+                        <input type="text" id="searchInput" placeholder="🔍 Поиск блюда...">
+                    </div>
+                    <button class="btn btn-add" id="addItemBtn">＋ Добавить блюдо</button>
+                </div>
+            </div>
+
+            <div class="grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-chip">💛 О нас</span>
+                <h2>Почему выбирают Фудкорт</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card"><span>🥘</span><h3>Разнообразие</h3><p>Современная и традиционная кухня, напитки и десерты — на любой вкус и кошелёк.</p></div>
+                <div class="about-card"><span>⚡</span><h3>Быстро</h3><p>Среднее время готовки — 10 минут. Заказ можно оформить прямо на сайте.</p></div>
+                <div class="about-card"><span>🌿</span><h3>Свежие продукты</h3><p>Готовим из свежих продуктов каждый день. Вкусно, как дома!</p></div>
+                <div class="about-card"><span>🙂</span><h3>Для всей семьи</h3><p>У нас найдётся место и для школьника, и для бабушки с внуками.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section reviews" id="reviews">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-chip">💬 Отзывы</span>
+                <h2>Что говорят наши гости</h2>
+                <p>Ваше мнение важно для нас — делитесь впечатлениями о любимых блюдах!</p>
+            </div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+            <div class="reviews-form-wrap">
+                <h3>✍️ Оставить отзыв</h3>
+                <form id="reviewForm" class="form">
+                    <div class="form-row">
+                        <label>Ваше имя
+                            <input type="text" id="rName" placeholder="Анна">
+                        </label>
+                        <label>Оценка
+                            <select id="rStars">
+                                <option value="5">★★★★★ Отлично</option>
+                                <option value="4">★★★★☆ Хорошо</option>
+                                <option value="3">★★★☆☆ Нормально</option>
+                                <option value="2">★★☆☆☆ Так себе</option>
+                                <option value="1">★☆☆☆☆ Ужасно</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Ваш отзыв
+                        <textarea id="rText" rows="3" placeholder="Расскажите, что понравилось... 😊"></textarea>
+                    </label>
+                    <button type="submit" class="btn btn-primary">💬 Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer" id="contacts">
+        <div class="container footer-grid">
+            <div>
+                <a href="#top" class="logo footer-logo">🍔 <span>Фудкорт</span></a>
+                <p class="footer-text">Еда, которая объединяет. Приходите — накормим!</p>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p>📍 г. Москва, ул. Вкусная, 1<br>📞 +7 (900) 123-45-67<br>✉️ hello@foodcourt.ru</p>
+            </div>
+            <div>
+                <h4>Режим работы</h4>
+                <p>Пн–Пт: 9:00 — 22:00<br>Сб–Вс: 10:00 — 23:00</p>
+            </div>
+            <div>
+                <h4>Мы в соцсетях</h4>
+                <p class="socials">📸 <a href="#">Instagram</a><br>📱 <a href="#">Telegram</a><br>🎵 <a href="#">TikTok</a></p>
+            </div>
+        </div>
+        <div class="container footer-bottom">© 2026 Фудкорт. Все права защищены. Сделано с ❤️</div>
+    </footer>
+
+    <!-- Корзина -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart" id="cart">
+        <div class="cart-head">
+            <h3>🛒 Корзина</h3>
+            <button class="close-btn" id="closeCart" title="Закрыть">✕</button>
+        </div>
+        <div class="gift-wrap" id="giftBar" style="display:none"></div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-foot">
+            <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ →</button>
+        </div>
+    </aside>
+
+    <!-- Модалка: оформление заказа -->
+    <div class="modal" id="orderModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>📝 Оформление заказа</h3>
+                <button class="close-btn" data-close="orderModal">✕</button>
+            </div>
+            <div class="order-summary" id="orderSummary"></div>
+            <form id="orderForm" class="form">
+                <label>Ваше имя
+                    <input type="text" id="oName" placeholder="Иван" required>
+                </label>
+                <label>Телефон
+                    <input type="tel" id="oPhone" placeholder="+7 (900) 000-00-00" required>
+                </label>
+                <label>Комментарий к заказу
+                    <input type="text" id="oComment" placeholder="Без лука, пожалуйста 😉">
+                </label>
+                <label>Способ оплаты
+                    <select id="oPayment">
+                        <option value="Картой">💳 Картой</option>
+                        <option value="Наличными">💵 Наличными</option>
+                    </select>
+                </label>
+                <div class="order-total-row">Итого: <b id="orderTotal">0 ₽</b></div>
+                <button type="submit" class="btn btn-primary btn-block">✅ Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модалка: успех -->
+    <div class="modal" id="successModal">
+        <div class="modal-card success">
+            <div class="success-emoji">🎉</div>
+            <h3>Заказ оформлен!</h3>
+            <p>Спасибо, <span id="successName"></span>!<br>Ваш заказ уже готовится на кухне. Приятного аппетита! 😋</p>
+            <button class="btn btn-primary" id="successOk">Отлично!</button>
+        </div>
+    </div>
+
+    <!-- Модалка: админ-панель -->
+    <div class="modal" id="adminModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🛠 Админ-панель</h3>
+                <button class="close-btn" data-close="adminModal">✕</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="add">➕ Добавить блюдо</button>
+                <button class="admin-tab" data-tab="orders">📋 Заказы</button>
+            </div>
+
+            <!-- Вкладка: добавить блюдо (POST) -->
+            <div id="panelAdd">
+                <form id="addForm" class="form">
+                    <div class="form-row">
+                        <label>Название блюда
+                            <input type="text" id="aName" placeholder="Например, Бургер «Фудкорт»" required>
+                        </label>
+                        <label>Цена (₽)
+                            <input type="number" id="aPrice" placeholder="250" min="1" required>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>Эмодзи
+                            <input type="text" id="aEmoji" placeholder="🍽" value="🍽">
+                        </label>
+                        <label>Категория
+                            <select id="aCategory">
+                                <option value="drinks">☕ Напитки</option>
+                                <option value="modern" selected>🍔 Современная</option>
+                                <option value="traditional">🥟 Традиционная</option>
+                                <option value="dessert">🍰 Десерты</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Описание
+                        <input type="text" id="aDesc" placeholder="Короткое описание блюда">
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block">➕ Добавить в меню</button>
+                </form>
+            </div>
+
+            <!-- Вкладка: заказы -->
+            <div id="panelOrders" style="display:none">
+                <div id="ordersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Конфетти -->
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Уведомление -->
+    <div class="toast" id="toast"></div>
+
+    <script src="./main.js"></script>
+</body>
+</html>
